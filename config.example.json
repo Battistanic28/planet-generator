@@ -1,0 +1,7 @@
+{
+  "port": 8080,
+  "host": "0.0.0.0",
+  "timeZone": "America/Denver",
+  "changeoverHour": 6,
+  "night": { "enabled": true, "start": "22:30", "end": "06:30", "mode": "dim" }
+}

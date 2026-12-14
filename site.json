@@ -1,0 +1,11 @@
+{
+  "universe": "89f824732d783a775b05b0f65fbd2a0b",
+  "timeZone": "America/Denver",
+  "changeoverHour": 6,
+  "night": {
+    "enabled": false,
+    "start": "22:30",
+    "end": "06:30",
+    "mode": "dim"
+  }
+}

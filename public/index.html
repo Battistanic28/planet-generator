@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet of the Day</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0d18; overflow: hidden; cursor: none; }
+  #stage {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    transition: filter 40s linear, opacity 40s linear;
+  }
+  #stage canvas {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+  }
+  #stage.dim { filter: brightness(0.3); }
+  #stage.off { opacity: 0; }
+  /* Static build only: hint and "today" button (hidden on the Pi server). */
+  body.interactive { cursor: pointer; }
+  .overlay {
+    position: absolute; left: 50%; bottom: 1.2em; transform: translateX(-50%);
+    font: 13px monospace; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #8a92ac; text-shadow: 0 0 4px #000; white-space: nowrap;
+  }
+  .overlay.top { bottom: auto; top: 1.2em; }
+  #hint { transition: opacity 2s; pointer-events: none; }
+  #hint.gone { opacity: 0; }
+  #today {
+    background: #0a0d18cc; border: 1px solid #2c3352; border-radius: 3px;
+    padding: 0.4em 0.9em; cursor: pointer;
+  }
+  #today:hover, #today:focus-visible { color: #c8d0e2; border-color: #5c6688; outline: none; }
+  #error {
+    position: absolute; left: 1em; bottom: 1em; color: #8a92ac; font: 14px monospace; white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg"></canvas>
+    <canvas id="planet"></canvas>
+  </div>
+  <div id="hint" class="overlay" hidden>Tap or click for a new planet</div>
+  <button id="today" class="overlay" type="button" hidden>Today's planet</button>
+  <div id="error"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

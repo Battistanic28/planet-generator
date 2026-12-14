@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet of the Day · Admin</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; background: #0c0f1c; color: #d6dbea; margin: 0; padding: 1.25rem; max-width: 40rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+  .muted { color: #8a92ac; font-size: 0.9rem; }
+  .card { background: #161a2c; border-radius: 10px; padding: 1rem; margin: 1rem 0; }
+  button, select { font: inherit; background: #2a3150; color: #eef; border: 0; border-radius: 8px; padding: 0.55rem 0.9rem; margin: 0.25rem 0.25rem 0.25rem 0; }
+  button:active { background: #3a4470; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.45rem 0; border-bottom: 1px solid #22283e; }
+  li:last-child { border-bottom: 0; }
+  a { color: #9ab4ff; }
+</style>
+</head>
+<body>
+  <h1>Planet of the Day</h1>
+  <div class="muted" id="today"></div>
+
+  <div class="card">
+    <div id="now"></div>
+    <div>
+      <button id="skip">New random planet</button>
+      <select id="type"><option value="">Any type</option></select>
+      <button id="reset">Back to today's planet</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Past planets</strong>
+    <ul id="history"></ul>
+  </div>
+
+  <p class="muted">Planet shaders by <a href="https://deep-fold.itch.io/pixel-planet-generator">Deep-Fold</a> (MIT license).</p>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const post = (url, body = {}) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+async function load() {
+  const [state, hist, types] = await Promise.all(['/api/state', '/api/history', '/api/types'].map((u) => fetch(u).then((r) => r.json())));
+  const r = state.recipe;
+  $('today').textContent = `Day ${state.dayKey}${hist.override ? ' · showing a substitute planet' : ''}${state.night.active ? ' · night mode' : ''}`;
+  $('now').innerHTML = `<strong>${r.planetName}</strong> <span class="muted">· ${r.typeLabel}</span>`;
+  if ($('type').options.length === 1) for (const t of types) $('type').add(new Option(t.label, t.type));
+  $('history').innerHTML = '';
+  for (const d of hist.days) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span><strong>${d.planetName}</strong><br><span class="muted">${d.dayKey} · ${d.typeLabel}</span></span>`;
+    const b = document.createElement('button');
+    b.textContent = 'Show';
+    b.onclick = async () => { await post('/api/restore', { dayKey: d.dayKey }); load(); };
+    li.append(b);
+    $('history').append(li);
+  }
+}
+$('skip').onclick = async () => { await post('/api/skip', { type: $('type').value }); load(); };
+$('reset').onclick = async () => { await post('/api/reset'); load(); };
+load();
+</script>
+</body>
+</html>

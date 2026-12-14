@@ -1,0 +1,16 @@
+{
+  "name": "planet-of-the-day",
+  "version": "0.1.0",
+  "description": "A calm 8-bit planet that changes every day, for a Raspberry Pi wall display.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "generate": "node tools/generate.js",
+    "build:static": "node tools/build-static.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
