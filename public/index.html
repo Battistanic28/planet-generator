@@ -17,7 +17,7 @@
   #stage.dim { filter: brightness(0.3); }
   #stage.off { opacity: 0; }
   /* Static build only: hint and "today" button (hidden on the Pi server). */
-  body.interactive { cursor: pointer; }
+  body.interactive { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .overlay {
     position: absolute; left: 50%; bottom: 1.2em; transform: translateX(-50%);
     font: 13px monospace; letter-spacing: 0.08em; text-transform: uppercase;

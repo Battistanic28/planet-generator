@@ -234,10 +234,14 @@ async function startStatic(cfg) {
 
   if (kiosk) return;
   document.body.classList.add('interactive');
-  window.addEventListener('click', (e) => {
-    if (e.target === todayButton) { backToToday(); return; }
+  // pointerup, not click: iOS Safari sends no click for a tap on a canvas or the
+  // page background, since they are not "clickable" elements.
+  window.addEventListener('pointerup', (e) => {
+    if (!e.isPrimary || e.button !== 0 || e.target === todayButton) return;
     newPlanet();
   });
+  // The button gets its own click, which also covers Enter and Space on it.
+  if (todayButton) todayButton.addEventListener('click', backToToday);
   window.addEventListener('keydown', (e) => {
     if (e.target === todayButton) return; // the button handles its own keys
     if (e.key === 'Escape') backToToday();
